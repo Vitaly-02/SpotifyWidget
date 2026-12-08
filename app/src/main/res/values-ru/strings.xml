@@ -13,6 +13,8 @@
     <string name="play">Воспроизвести</string>
     <string name="pause">Пауза</string>
     <string name="next">Следующий трек</string>
+    <string name="favorite_add">Добавить в избранное</string>
+    <string name="favorite_remove">Убрать из избранного</string>
     <string name="access_granted">Доступ к уведомлениям разрешён</string>
     <string name="access_not_granted">Нет доступа к уведомлениям</string>
     <string name="access_explanation">Разрешение нужно, чтобы Android предоставил доступ к медиасессии Spotify. Виджет не читает и не сохраняет уведомления.</string>

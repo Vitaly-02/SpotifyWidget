@@ -10,7 +10,11 @@ internal enum class MediaButton(val action: String) {
 
 internal enum class TransportCommand { PREVIOUS, PLAY, PAUSE, NEXT }
 
-internal data class PlaybackControls(val showPause: Boolean, val actions: Long) {
+internal data class PlaybackControls(
+    val showPause: Boolean,
+    val actions: Long,
+    val favorite: FavoriteOperation? = null,
+) {
     fun commandFor(button: MediaButton): TransportCommand? = when (button) {
         MediaButton.PREVIOUS ->
             TransportCommand.PREVIOUS.takeIf { has(PlaybackState.ACTION_SKIP_TO_PREVIOUS) }
@@ -32,7 +36,8 @@ internal data class PlaybackControls(val showPause: Boolean, val actions: Long) 
     companion object {
         val NONE = PlaybackControls(false, 0)
 
-        fun from(state: PlaybackState?) = from(state?.state, state?.actions ?: 0)
+        fun from(state: PlaybackState?) =
+            from(state?.state, state?.actions ?: 0).copy(favorite = FavoriteOperation.find(state)?.first)
 
         fun from(state: Int?, actions: Long): PlaybackControls {
             val showPause = when (state) {

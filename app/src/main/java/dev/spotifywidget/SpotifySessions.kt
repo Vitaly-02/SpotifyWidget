@@ -9,6 +9,7 @@ import android.media.session.MediaController
 import android.media.session.MediaSession
 import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
+import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
@@ -89,6 +90,22 @@ internal class SpotifySessions(private val context: Application) {
         }
     }
 
+    fun dispatchFavorite(operation: FavoriteOperation, target: Uri) {
+        refresh()
+        val selected = controller ?: return
+        val liveTrack = selected.metadata?.toTrackText()?.withMissingFieldsFrom(track) ?: track
+        if (liveTrack?.favoriteTarget() != target) return
+        val (available, action) = FavoriteOperation.find(selected.playbackState) ?: return
+        if (available != operation || !MediaAccess.isGranted(context)) return
+        try {
+            // Forward Spotify's actual action and arguments. Only a later state update
+            // from Spotify changes which icon is displayed.
+            selected.transportControls.sendCustomAction(action, action.extras)
+        } catch (_: SecurityException) {
+            refresh()
+        }
+    }
+
     private fun canTrack(ids: IntArray, forceRender: Boolean = false): Boolean {
         if (ids.isEmpty()) {
             if (observingAccess) {
@@ -162,14 +179,7 @@ internal class SpotifySessions(private val context: Application) {
 
     private fun acceptMetadata(metadata: MediaMetadata?) {
         if (metadata == null) return // Paused sessions can temporarily clear their metadata.
-        val id = metadata.text(MediaMetadata.METADATA_KEY_MEDIA_ID)
-        val title = metadata.text(MediaMetadata.METADATA_KEY_TITLE, MediaMetadata.METADATA_KEY_DISPLAY_TITLE)
-        val artist = metadata.text(
-            MediaMetadata.METADATA_KEY_ARTIST, MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE,
-            MediaMetadata.METADATA_KEY_ALBUM_ARTIST, MediaMetadata.METADATA_KEY_AUTHOR,
-        )
-        if (id == null && title == null && artist == null) return
-        val newTrack = TrackText(id, title, artist).withMissingFieldsFrom(track)
+        val newTrack = metadata.toTrackText()?.withMissingFieldsFrom(track) ?: return
         if (newTrack != track) {
             artwork = null
             cancelArt()
@@ -190,6 +200,16 @@ internal class SpotifySessions(private val context: Application) {
                 }
             }
         }
+    }
+
+    private fun MediaMetadata.toTrackText(): TrackText? {
+        val id = text(MediaMetadata.METADATA_KEY_MEDIA_ID)
+        val title = text(MediaMetadata.METADATA_KEY_TITLE, MediaMetadata.METADATA_KEY_DISPLAY_TITLE)
+        val artist = text(
+            MediaMetadata.METADATA_KEY_ARTIST, MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE,
+            MediaMetadata.METADATA_KEY_ALBUM_ARTIST, MediaMetadata.METADATA_KEY_AUTHOR,
+        )
+        return if (id == null && title == null && artist == null) null else TrackText(id, title, artist)
     }
 
     private fun MediaMetadata.text(vararg keys: String): String? =

@@ -99,6 +99,7 @@ internal class WidgetRenderer(private val context: Context) {
             bindButton(R.id.previous, MediaButton.PREVIOUS, controls)
             bindButton(R.id.play_pause, MediaButton.TOGGLE, controls)
             bindButton(R.id.next, MediaButton.NEXT, controls)
+            bindFavorite(track, controls.favorite, accent)
         }
     }
 
@@ -111,6 +112,24 @@ internal class WidgetRenderer(private val context: Context) {
         setOnClickPendingIntent(id, pending)
         setBoolean(id, "setEnabled", enabled)
         setFloat(id, "setAlpha", if (enabled) 1f else .38f)
+    }
+
+    private fun RemoteViews.bindFavorite(track: TrackText?, operation: FavoriteOperation?, accent: Int) {
+        val target = track?.favoriteTarget()
+        val pending = if (operation != null && target != null) PendingIntent.getBroadcast(
+            context, 0,
+            Intent(context, SpotifyWidget::class.java).setAction(operation.intentAction).setData(target),
+            PendingIntent.FLAG_IMMUTABLE,
+        ) else null
+        setOnClickPendingIntent(R.id.favorite, pending)
+        setViewVisibility(R.id.favorite, if (pending == null) View.GONE else View.VISIBLE)
+        val saved = operation == FavoriteOperation.REMOVE
+        setImageViewResource(R.id.favorite, if (saved) R.drawable.ic_favorite_saved else R.drawable.ic_favorite_add)
+        setColorStateList(R.id.favorite, "setImageTintList", if (saved) accent else R.color.text)
+        setContentDescription(
+            R.id.favorite,
+            context.getString(if (saved) R.string.favorite_remove else R.string.favorite_add),
+        )
     }
 
     private fun settingsAction(): PendingIntent {

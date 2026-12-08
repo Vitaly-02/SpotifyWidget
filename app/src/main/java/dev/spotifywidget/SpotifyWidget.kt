@@ -30,6 +30,11 @@ open class SpotifyWidget : AppWidgetProvider() {
             SpotifySessions.get(context).refresh(forceRender = true)
             return
         }
+        val favorite = FavoriteOperation.entries.firstOrNull { it.intentAction == intent.action }
+        if (favorite != null) {
+            intent.data?.let { SpotifySessions.get(context).dispatchFavorite(favorite, it) }
+            return
+        }
         val button = MediaButton.entries.firstOrNull { it.action == intent.action }
         if (button != null) {
             SpotifySessions.get(context).dispatch(button)

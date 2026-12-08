@@ -2,18 +2,15 @@
 <resources>
     <color name="surface">#141819</color>
     <color name="surface_art">#232B2C</color>
-    <color name="page">#0C1011</color>
     <color name="text">#F5F7F6</color>
     <color name="text_secondary">#CBD3D0</color>
-    <color name="accent">#B1F5CD</color>
+    <color name="accent">#1ED760</color>
     <color name="text_on_accent">#10221A</color>
     <color name="subtle_outline">#354441</color>
 
-    <style name="Theme.SpotifyWidget" parent="android:style/Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/page</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
-        <item name="android:colorAccent">@color/accent</item>
+    <style name="Theme.SpotifyWidget" parent="android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
         <item name="android:fontFamily">sans-serif</item>
     </style>
 

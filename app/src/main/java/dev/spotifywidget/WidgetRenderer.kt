@@ -56,8 +56,12 @@ internal class WidgetRenderer(private val context: Context) {
         val session = state as? WidgetState.Session
         val track = session?.track
         val controls = session?.controls ?: PlaybackControls.NONE
+        val accent = SystemPalette.accentResource(context)
 
         return RemoteViews(context.packageName, R.layout.widget_now_playing).apply {
+            // Resolve the chosen color in the widget host when it applies these views.
+            setColor(R.id.widget_action, "setTextColor", accent)
+            setColorStateList(R.id.play_pause, "setBackgroundTintList", accent)
             if (session?.artwork != null) setImageViewBitmap(R.id.art, session.artwork)
             else setImageViewResource(R.id.art, R.drawable.art_placeholder)
 

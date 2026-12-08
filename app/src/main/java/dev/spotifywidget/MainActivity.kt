@@ -2,10 +2,12 @@ package dev.spotifywidget
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
+import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.view.WindowInsets
+import android.view.WindowInsetsController
 import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
@@ -47,9 +49,15 @@ class MainActivity : Activity() {
         findViewById<TextView>(R.id.access_status).setText(
             if (hasAccess) R.string.access_granted else R.string.access_not_granted,
         )
-        findViewById<Button>(R.id.access_button).setText(
-            if (hasAccess) R.string.manage_access else R.string.grant_access,
-        )
+        findViewById<Button>(R.id.access_button).apply {
+            setText(if (hasAccess) R.string.manage_access else R.string.grant_access)
+            backgroundTintList = getColorStateList(SystemPalette.accentResource(context))
+        }
+        val night = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
+            Configuration.UI_MODE_NIGHT_YES
+        val lightBars = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
+            WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+        window.insetsController?.setSystemBarsAppearance(if (night) 0 else lightBars, lightBars)
         SpotifySessions.get(this).refresh()
     }
 }

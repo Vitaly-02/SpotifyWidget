@@ -6,10 +6,6 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
-import android.os.Build
-import android.os.Bundle
-import android.util.SizeF
-import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 
@@ -35,47 +31,15 @@ internal class WidgetRenderer(private val context: Context) {
             WidgetState.NoSession -> spotifyAction()
             is WidgetState.Session -> null
         }
-        ids.forEach { id ->
-            manager.updateAppWidget(id, sizedViews(manager.getAppWidgetOptions(id), state, action))
-        }
+        manager.updateAppWidget(ids, createViews(state, action))
     }
 
-    private fun sizedViews(options: Bundle, state: WidgetState, action: PendingIntent?): RemoteViews {
-        val sizes = hostSizes(options).filter {
-            it.width > 0 && it.height > 0 && it.width.isFinite() && it.height.isFinite()
-        }.distinct().take(16) // RemoteViews accepts at most 16 size mappings.
-        if (sizes.isNotEmpty()) {
-            return RemoteViews(sizes.associateWith { createViews(it, state, action) })
-        }
-
-        // Some hosts (including older OEM hosts) report only the legacy size range.
-        // In that range min-width/max-height describe portrait, the reverse landscape.
-        val minWidth = options.positive(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH)
-        val maxWidth = options.positive(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH)
-        val minHeight = options.positive(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT)
-        val maxHeight = options.positive(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
-        val portrait = SizeF(minWidth ?: maxWidth ?: 250f, maxHeight ?: minHeight ?: 186f)
-        val landscape = SizeF(maxWidth ?: portrait.width, minHeight ?: portrait.height)
-        return if (portrait == landscape) createViews(portrait, state, action) else {
-            RemoteViews(createViews(landscape, state, action), createViews(portrait, state, action))
-        }
-    }
-
-    private fun createViews(size: SizeF, state: WidgetState, action: PendingIntent?): RemoteViews {
-        val sizing = WidgetSizing.forSize(size.width, size.height)
-        val layout = when (sizing.layout) {
-            WidgetLayout.FULL_ROW -> R.layout.widget_full_row
-            WidgetLayout.SIDE -> R.layout.widget_side
-            WidgetLayout.PORTRAIT -> R.layout.widget_portrait
-        }
+    private fun createViews(state: WidgetState, action: PendingIntent?): RemoteViews {
         val session = state as? WidgetState.Session
         val track = session?.track
         val controls = session?.controls ?: PlaybackControls.NONE
 
-        return RemoteViews(context.packageName, layout).apply {
-            setViewLayoutWidth(R.id.art, sizing.artworkDp, TypedValue.COMPLEX_UNIT_DIP)
-            setViewLayoutHeight(R.id.art, sizing.artworkDp, TypedValue.COMPLEX_UNIT_DIP)
-            setViewVisibility(R.id.art, if (sizing.artworkDp > 0) View.VISIBLE else View.GONE)
+        return RemoteViews(context.packageName, R.layout.widget_now_playing).apply {
             if (session?.artwork != null) setImageViewBitmap(R.id.art, session.artwork)
             else setImageViewResource(R.id.art, R.drawable.art_placeholder)
 
@@ -141,15 +105,4 @@ internal class WidgetRenderer(private val context: Context) {
     private fun activityAction(intent: Intent) = PendingIntent.getActivity(
         context, 0, intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE,
     )
-
-    private fun Bundle.positive(key: String) = getInt(key).takeIf { it > 0 }?.toFloat()
-
-    @Suppress("DEPRECATION")
-    private fun hostSizes(options: Bundle): List<SizeF> =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            options.getParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES, SizeF::class.java)
-                .orEmpty()
-        } else {
-            options.getParcelableArrayList<SizeF>(AppWidgetManager.OPTION_APPWIDGET_SIZES).orEmpty()
-        }
 }

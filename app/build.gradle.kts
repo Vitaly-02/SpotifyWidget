@@ -11,8 +11,8 @@ android {
         applicationId = "dev.spotifywidget"
         minSdk = 31
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
     }
 
     androidResources {

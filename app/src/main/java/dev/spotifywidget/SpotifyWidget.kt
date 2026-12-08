@@ -25,6 +25,11 @@ class SpotifyWidget : AppWidgetProvider() {
     }
 
     override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action == Intent.ACTION_LOCALE_CHANGED || intent.action == Intent.ACTION_MY_PACKAGE_REPLACED) {
+            // A widget can still hold old text even when the playback state has not changed.
+            SpotifySessions.get(context).refresh(forceRender = true)
+            return
+        }
         val button = MediaButton.entries.firstOrNull { it.action == intent.action }
         if (button != null) {
             SpotifySessions.get(context).dispatch(button)

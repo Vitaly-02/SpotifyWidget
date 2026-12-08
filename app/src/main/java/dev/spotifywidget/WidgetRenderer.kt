@@ -108,6 +108,8 @@ internal class WidgetRenderer(private val context: Context) {
             setContentDescription(
                 R.id.play_pause, context.getString(if (controls.showPause) R.string.pause else R.string.play),
             )
+            setContentDescription(R.id.previous, context.getString(R.string.previous))
+            setContentDescription(R.id.next, context.getString(R.string.next))
             bindButton(R.id.previous, MediaButton.PREVIOUS, controls)
             bindButton(R.id.play_pause, MediaButton.TOGGLE, controls)
             bindButton(R.id.next, MediaButton.NEXT, controls)

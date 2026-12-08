@@ -2,6 +2,7 @@ package dev.spotifywidget
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProviderInfo
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -22,16 +23,33 @@ internal sealed interface WidgetState {
 internal class WidgetRenderer(private val context: Context) {
     private val manager = AppWidgetManager.getInstance(context)
     private val provider = ComponentName(context, SpotifyWidget::class.java)
+    private val lockScreenProvider = ComponentName(context, SpotifyLockScreenWidget::class.java)
 
-    fun widgetIds(): IntArray = manager.getAppWidgetIds(provider)
+    fun widgetIds(): IntArray =
+        manager.getAppWidgetIds(provider) + manager.getAppWidgetIds(lockScreenProvider)
 
     fun render(ids: IntArray, state: WidgetState) {
-        val action = when (state) {
-            WidgetState.AccessRequired -> settingsAction()
-            WidgetState.NoSession -> spotifyAction()
-            is WidgetState.Session -> null
+        if (state != WidgetState.NoSession) {
+            val action = if (state == WidgetState.AccessRequired) settingsAction() else null
+            manager.updateAppWidget(ids, createViews(state, action))
+            return
         }
-        manager.updateAppWidget(ids, createViews(state, action))
+
+        val dedicatedLockIds = manager.getAppWidgetIds(lockScreenProvider).toSet()
+        val (hidden, visible) = ids.partition { id ->
+            id in dedicatedLockIds || manager.getAppWidgetOptions(id)
+                .getInt(AppWidgetManager.OPTION_APPWIDGET_HOST_CATEGORY) and
+                AppWidgetProviderInfo.WIDGET_CATEGORY_KEYGUARD != 0
+        }
+        if (hidden.isNotEmpty()) {
+            manager.updateAppWidget(
+                hidden.toIntArray(),
+                RemoteViews(context.packageName, R.layout.widget_hidden),
+            )
+        }
+        if (visible.isNotEmpty()) {
+            manager.updateAppWidget(visible.toIntArray(), createViews(state, spotifyAction()))
+        }
     }
 
     private fun createViews(state: WidgetState, action: PendingIntent?): RemoteViews {

@@ -2,6 +2,8 @@
 <resources>
     <string name="app_name" translatable="false">Spotify Widget</string>
     <string name="widget_name">Spotify · Now playing</string>
+    <string name="lock_widget_name">Spotify · Lock screen</string>
+    <string name="lock_widget_description">Hides when Spotify has no media session</string>
     <string name="widget_description">Album art, track information, and playback controls for Spotify</string>
     <string name="spotify" translatable="false">Spotify</string>
     <string name="grant_access">Allow access</string>
@@ -18,7 +20,7 @@
     <string name="access_explanation">This permission lets Android share the Spotify media session with the widget. The widget does not read or store notifications.</string>
     <string name="settings_unavailable">Notification access settings are not available on this device</string>
     <string name="lockstar_title">On the lock screen</string>
-    <string name="lockstar_steps">Open Good Lock → LockStar and choose the lock screen. In the editor, tap Add widget, choose “Spotify · Now playing”, and save. Then play something in Spotify.</string>
+    <string name="lockstar_steps">Open Good Lock → LockStar and choose the lock screen. In the editor, tap Add widget, choose “Spotify · Lock screen”, and save. This version hides when Spotify has no media session.</string>
     <string name="home_title">On the home screen</string>
     <string name="home_steps">Touch and hold an empty spot on the home screen, tap Widgets, and drag “Spotify · Now playing” onto the screen.</string>
     <string name="hero_title">Music on your screen</string>

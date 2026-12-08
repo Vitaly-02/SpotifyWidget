@@ -6,7 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 
-class SpotifyWidget : AppWidgetProvider() {
+open class SpotifyWidget : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
         SpotifySessions.get(context).refresh(forceRender = true)
     }

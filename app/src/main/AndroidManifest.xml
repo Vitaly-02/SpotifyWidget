@@ -37,6 +37,18 @@
                 android:resource="@xml/spotify_widget_info" />
         </receiver>
 
+        <receiver
+            android:name=".SpotifyLockScreenWidget"
+            android:exported="false"
+            android:label="@string/lock_widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/spotify_lock_widget_info" />
+        </receiver>
+
         <service
             android:name=".MediaAccessService"
             android:exported="false"

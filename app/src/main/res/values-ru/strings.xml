@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="widget_name">Spotify · Текущий трек</string>
+    <string name="lock_widget_name">Spotify · Экран блокировки</string>
+    <string name="lock_widget_description">Скрывается, когда у Spotify нет медиасессии</string>
     <string name="widget_description">Обложка, название трека и управление Spotify</string>
     <string name="grant_access">Разрешить доступ</string>
     <string name="manage_access">Настройки доступа</string>
@@ -16,7 +18,7 @@
     <string name="access_explanation">Разрешение нужно, чтобы Android предоставил доступ к медиасессии Spotify. Виджет не читает и не сохраняет уведомления.</string>
     <string name="settings_unavailable">Настройка доступа недоступна на этом устройстве</string>
     <string name="lockstar_title">На экране блокировки</string>
-    <string name="lockstar_steps">Открой Good Lock → LockStar и выбери экран блокировки. В редакторе открой «Добавить виджет» / Add widget, выбери «Spotify · Текущий трек» и сохрани изменения. Затем включи музыку в Spotify.</string>
+    <string name="lockstar_steps">Открой Good Lock → LockStar и выбери экран блокировки. В редакторе открой «Добавить виджет» / Add widget, выбери «Spotify · Экран блокировки» и сохрани изменения. Этот вариант скрывается, когда у Spotify нет медиасессии.</string>
     <string name="home_title">На домашнем экране</string>
     <string name="home_steps">Удерживай пустое место на домашнем экране, открой «Виджеты» и перетащи «Spotify · Текущий трек» на экран.</string>
     <string name="hero_title">Музыка на экране</string>

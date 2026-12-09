@@ -26,6 +26,5 @@
     <string name="home_title">On the home screen</string>
     <string name="home_steps">Touch and hold an empty spot on the home screen, tap Widgets, and drag “Spotify · Now playing” onto the screen.</string>
     <string name="hero_title">Music on your screen</string>
-    <string name="preview_track">Track title</string>
-    <string name="preview_artist">Artist</string>
+    <string name="preview_caption">Track title · Artist</string>
 </resources>

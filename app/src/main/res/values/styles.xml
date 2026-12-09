@@ -3,7 +3,6 @@
     <color name="surface">#141819</color>
     <color name="surface_art">#232B2C</color>
     <color name="text">#F5F7F6</color>
-    <color name="text_secondary">#CBD3D0</color>
     <color name="accent">#1ED760</color>
     <color name="text_on_accent">#10221A</color>
     <color name="subtle_outline">#354441</color>
@@ -16,7 +15,15 @@
 
     <style name="WidgetPanel">
         <item name="android:background">@drawable/bg_panel</item>
-        <item name="android:padding">10dp</item>
+    </style>
+    <dimen name="widget_inner_padding">8dp</dimen>
+    <dimen name="widget_caption_size">15sp</dimen>
+    <style name="WidgetCaption">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">@dimen/widget_caption_size</item>
     </style>
     <style name="WidgetControl">
         <item name="android:layout_width">0dp</item>

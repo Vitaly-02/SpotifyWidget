@@ -7,6 +7,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import android.util.SizeF
 import android.view.View
 import android.widget.RemoteViews
 
@@ -54,6 +55,32 @@ internal class WidgetRenderer(private val context: Context) {
 
     private fun createViews(state: WidgetState, action: PendingIntent?): RemoteViews {
         val session = state as? WidgetState.Session
+        if (session == null) return panel(state, action, null, scroll = false)
+        val track = session.track
+        val title = track?.title ?: context.getString(
+            if (track == null) R.string.spotify else R.string.unknown_title,
+        )
+        val artist = if (track == null) context.getString(R.string.waiting_for_track) else track.artist
+        val caption = WidgetCaption.measure(context, listOfNotNull(title, artist).joinToString(" · "))
+        val still = panel(state, action, caption, scroll = false)
+        // Short captions fit even on older, narrower instances. For longer ones the
+        // host chooses between still and scrolling text using the actual widget width.
+        if (caption.requiredWidthDp <= 164f) return still
+        return RemoteViews(
+            mapOf(
+                SizeF(1f, 1f) to panel(state, action, caption, scroll = true),
+                SizeF(caption.requiredWidthDp, 1f) to still,
+            ),
+        )
+    }
+
+    private fun panel(
+        state: WidgetState,
+        action: PendingIntent?,
+        caption: WidgetCaption?,
+        scroll: Boolean,
+    ): RemoteViews {
+        val session = state as? WidgetState.Session
         val track = session?.track
         val controls = session?.controls ?: PlaybackControls.NONE
         val accent = SystemPalette.accentResource(context)
@@ -66,16 +93,14 @@ internal class WidgetRenderer(private val context: Context) {
             else setImageViewResource(R.id.art, R.drawable.art_placeholder)
 
             val isTrackVisible = session != null
-            val title = track?.title ?: context.getString(
-                if (track == null) R.string.spotify else R.string.unknown_title,
-            )
-            val artist = if (track == null) context.getString(R.string.waiting_for_track) else track.artist
-            setTextViewText(R.id.track_title, title)
-            setViewVisibility(R.id.track_title, if (isTrackVisible) View.VISIBLE else View.GONE)
-            setTextViewText(R.id.track_artist, artist.orEmpty())
-            setViewVisibility(
-                R.id.track_artist, if (isTrackVisible && artist != null) View.VISIBLE else View.GONE,
-            )
+            setTextViewText(R.id.track_caption, caption?.text.orEmpty())
+            setViewVisibility(R.id.track_caption, if (isTrackVisible && !scroll) View.VISIBLE else View.GONE)
+            setViewVisibility(R.id.marquee_container, if (scroll) View.VISIBLE else View.GONE)
+            removeAllViews(R.id.marquee_container)
+            if (scroll && caption != null) {
+                addView(R.id.marquee_container, caption.marquee(context))
+                setContentDescription(R.id.marquee_container, caption.text)
+            }
             setViewVisibility(R.id.widget_action, if (isTrackVisible) View.GONE else View.VISIBLE)
             if (!isTrackVisible) {
                 setTextViewText(

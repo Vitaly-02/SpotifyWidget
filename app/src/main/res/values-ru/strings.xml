@@ -24,6 +24,5 @@
     <string name="home_title">На домашнем экране</string>
     <string name="home_steps">Удерживай пустое место на домашнем экране, открой «Виджеты» и перетащи «Spotify · Текущий трек» на экран.</string>
     <string name="hero_title">Музыка на экране</string>
-    <string name="preview_track">Название трека</string>
-    <string name="preview_artist">Исполнитель</string>
+    <string name="preview_caption">Название трека · Исполнитель</string>
 </resources>

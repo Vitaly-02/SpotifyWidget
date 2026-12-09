@@ -22,4 +22,12 @@
         style="@style/WidgetControl"
         android:contentDescription="@string/next"
         android:src="@drawable/ic_next" />
+    <ImageButton
+        android:id="@+id/favorite"
+        style="@style/WidgetControl"
+        android:alpha="1"
+        android:enabled="true"
+        android:contentDescription="@string/favorite_add"
+        android:src="@drawable/ic_favorite_add"
+        android:visibility="gone" />
 </LinearLayout>

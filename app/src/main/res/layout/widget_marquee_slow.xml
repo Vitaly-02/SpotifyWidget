@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ViewFlipper xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/marquee_flipper"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:animateFirstView="true"
+    android:autoStart="true"
+    android:clipChildren="true"
+    android:flipInterval="24000"
+    android:inAnimation="@anim/widget_marquee_slow"
+    android:layoutDirection="ltr">
+
+    <include android:id="@+id/marquee_line" layout="@layout/widget_marquee_line" />
+</ViewFlipper>

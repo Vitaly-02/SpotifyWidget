@@ -6,8 +6,7 @@
     <path android:fillColor="#32463F" android:pathData="M125,23a27,27 0,1 0,0 54a27,27 0,1 0,0 -54z" />
     <path android:strokeColor="@color/accent" android:strokeWidth="2" android:strokeLineCap="round"
         android:pathData="M115,48v4 M120,44v12 M125,41v18 M130,44v12 M135,48v4" />
-    <path android:fillColor="@color/text" android:pathData="M77,102h96v7H77z M42,143h3v17h-3z M57,143v17l-12,-8.5z M205,143h3v17h-3z M193,143l12,8.5 -12,8.5z" />
-    <path android:fillColor="@color/text_secondary" android:pathData="M93,115h64v5H93z" />
+    <path android:fillColor="@color/text" android:pathData="M68,109h114v6H68z M42,143h3v17h-3z M57,143v17l-12,-8.5z M205,143h3v17h-3z M193,143l12,8.5 -12,8.5z" />
     <path android:fillColor="@color/accent" android:pathData="M107,132h36a20,20 0,0 1,0 40h-36a20,20 0,0 1,0 -40z" />
     <path android:fillColor="@color/text_on_accent" android:pathData="M121,143v18l12,-9z" />
 </vector>

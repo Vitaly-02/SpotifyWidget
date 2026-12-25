@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ImageButton xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/favorite"
+    android:layout_width="48dp"
+    android:layout_height="48dp"
+    android:layout_gravity="top|end"
+    android:background="@drawable/bg_favorite_overlay"
+    android:contentDescription="@string/favorite_add"
+    android:padding="10dp"
+    android:scaleType="centerInside"
+    android:src="@drawable/ic_favorite_add"
+    android:visibility="gone" />

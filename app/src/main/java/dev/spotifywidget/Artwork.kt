@@ -3,12 +3,8 @@ package dev.spotifywidget
 import android.content.ContentResolver
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.BitmapShader
-import android.graphics.Canvas
 import android.graphics.ImageDecoder
 import android.graphics.Matrix
-import android.graphics.Paint
-import android.graphics.Shader
 import android.media.MediaMetadata
 import android.net.Uri
 import java.io.IOException
@@ -18,7 +14,8 @@ import kotlin.math.roundToInt
 /** Volatile album art supplied by the session. HTTP(S) covers are intentionally not fetched. */
 internal class Artwork private constructor(private val bitmap: Bitmap?, private val uri: Uri?) {
     fun load(context: Context): Bitmap? =
-        safely { bitmap?.let(::square) } ?: safely { uri?.let { decode(context, it) }?.let(::square) }
+        safely { bitmap?.let(::square) }
+            ?: safely { uri?.let { square(decode(context, it)) } }
 
     private fun decode(context: Context, uri: Uri): Bitmap {
         val source = ImageDecoder.createSource(context.contentResolver, uri)
@@ -40,19 +37,9 @@ internal class Artwork private constructor(private val bitmap: Bitmap?, private 
             source, (source.width - edge) / 2, (source.height - edge) / 2, edge, edge,
             Matrix().apply { setScale(scale, scale) }, true,
         )
-        val software = if (cropped.config == Bitmap.Config.HARDWARE) {
+        return if (cropped.config == Bitmap.Config.ARGB_8888) cropped else {
             cropped.copy(Bitmap.Config.ARGB_8888, false) ?: error("No software artwork")
-        } else cropped
-        // FIT_CENTER draws a square inside the host's available rectangle. Round the
-        // square itself, so its corners stay rounded regardless of that rectangle.
-        val result = Bitmap.createBitmap(software.width, software.height, Bitmap.Config.ARGB_8888)
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
-            shader = BitmapShader(software, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
         }
-        val side = result.width.toFloat()
-        val radius = side * .105f
-        Canvas(result).drawRoundRect(0f, 0f, side, side, radius, radius, paint)
-        return result
     }
 
     private fun safely(block: () -> Bitmap?): Bitmap? = try {

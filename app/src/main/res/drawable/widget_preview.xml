@@ -2,7 +2,9 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="200dp" android:height="149dp" android:viewportWidth="250" android:viewportHeight="186">
     <path android:fillColor="@color/surface" android:pathData="M22,0h206a22,22 0,0 1,22 22v142a22,22 0,0 1,-22 22H22a22,22 0,0 1,-22 -22V22a22,22 0,0 1,22 -22z" />
-    <path android:fillColor="@color/surface_art" android:pathData="M94,10h62a9,9 0,0 1,9 9v62a9,9 0,0 1,-9 9H94a9,9 0,0 1,-9 -9V19a9,9 0,0 1,9 -9z" />
+    <path android:fillColor="@color/surface_art" android:pathData="M21,8h208a13,13 0,0 1,13 13v144a13,13 0,0 1,-13 13H21a13,13 0,0 1,-13 -13V21a13,13 0,0 1,13 -13z" />
+    <path android:fillColor="#99000000" android:pathData="M218,14a18,18 0,1 0,0 36a18,18 0,1 0,0 -36z" />
+    <path android:strokeColor="@color/text" android:strokeWidth="2" android:pathData="M218,22a10,10 0,1 0,0 20a10,10 0,1 0,0 -20z M213,32h10 M218,27v10" />
     <path android:fillColor="#32463F" android:pathData="M125,23a27,27 0,1 0,0 54a27,27 0,1 0,0 -54z" />
     <path android:strokeColor="@color/accent" android:strokeWidth="2" android:strokeLineCap="round"
         android:pathData="M115,48v4 M120,44v12 M125,41v18 M130,44v12 M135,48v4" />
